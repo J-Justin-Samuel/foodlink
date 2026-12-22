@@ -43,12 +43,14 @@ export function DisputeResolveForm({
     });
 
   return (
-    <div className="space-y-3 rounded-lg border-2 border-foreground p-4">
-      <h2 className="font-semibold">Your decision</h2>
+    <div className="space-y-3 glass-strong rounded-3xl p-4">
+      <h2 className="font-display text-lg font-bold text-forest">
+        Your decision
+      </h2>
       {msg && (
         <p
           role={msg.ok ? "status" : "alert"}
-          className={`rounded-md border-2 p-2 text-sm ${msg.ok ? "border-green-600" : "border-destructive text-destructive"}`}
+          className={`rounded-2xl border p-2 text-sm ${msg.ok ? "border-fresh bg-fresh/10" : "border-destructive text-destructive"}`}
         >
           {msg.text}
         </p>
@@ -60,7 +62,7 @@ export function DisputeResolveForm({
           onChange={(e) => setNote(e.target.value)}
           rows={4}
           maxLength={2000}
-          className="rounded-md border-2 border-foreground bg-background p-2 text-sm font-normal"
+          className="rounded-xl border border-input bg-white/90 p-2 text-sm font-normal"
         />
       </label>
       {canPenalise && (
@@ -72,7 +74,7 @@ export function DisputeResolveForm({
             max={500}
             value={penalty}
             onChange={(e) => setPenalty(e.target.value)}
-            className="h-10 rounded-md border-2 border-foreground bg-background px-3 text-sm font-normal"
+            className="h-10 rounded-xl border border-input bg-white/90 px-3 text-sm font-normal"
           />
         </label>
       )}

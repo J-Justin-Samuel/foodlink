@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { AuctionCheckout } from "@/components/shared/auction-checkout";
 import { FoodPhotoGallery } from "@/components/shared/food-photo";
@@ -41,24 +41,24 @@ export default async function AuctionPage({
     (mode === "off" ? "Payments aren't set up on this server yet." : null);
 
   return (
-    <main className="mx-auto w-full max-w-2xl space-y-6 px-4 py-8">
+    <main className="mx-auto w-full max-w-2xl space-y-5 px-4 pb-8 pt-4">
       <AutoRefresh everyMs={20000} />
       <Link
         href="/buyer"
-        className={buttonVariants({ variant: "outline", size: "sm" })}
+        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-peach"
       >
-        ← All auctions
+        <ArrowLeft className="h-4 w-4" aria-hidden /> All auctions
       </Link>
 
       <FoodPhotoGallery photos={a.photos} title={a.title} />
 
       <div>
-        <h1 className="text-2xl font-bold">{a.title}</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-3xl font-extrabold">{a.title}</h1>
+        <p className="text-sm text-ink/70">
           {a.donorName ?? "Donor"} · {a.quantityKg} kg · {a.servings} servings ·{" "}
           {CLASSIFICATION_LABELS[a.classification]}
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink/70">
           {formatTimeLeft(a.expiresAt)}
           {a.distanceKm !== null
             ? ` · ${a.distanceKm.toFixed(1)} km from you`
@@ -68,7 +68,7 @@ export default async function AuctionPage({
       </div>
 
       {a.items.length > 0 && (
-        <ul className="list-inside list-disc text-sm text-muted-foreground">
+        <ul className="list-inside list-disc text-sm text-ink/70">
           {a.items.map((it, k) => (
             <li key={k}>
               {it.name} — {it.quantity}
@@ -77,7 +77,7 @@ export default async function AuctionPage({
         </ul>
       )}
 
-      <p className="text-sm text-muted-foreground">
+      <p className="glass rounded-2xl p-3 text-sm text-ink/70">
         Starts at {formatMoney(a.startMinor, currency)}, falls by{" "}
         {formatMoney(a.stepMinor, currency)} every {a.intervalMinutes} minutes,
         never below {formatMoney(a.floorMinor, currency)}.
@@ -86,36 +86,35 @@ export default async function AuctionPage({
       {mine ? (
         <div
           role="status"
-          className="space-y-2 rounded-lg border-2 border-green-600 p-4"
+          className="space-y-2 rounded-3xl bg-fresh/15 p-4 ring-2 ring-fresh/60"
         >
-          <p className="font-semibold">
+          <p className="font-display text-lg font-bold text-forest">
             You bought this for {formatMoney(myOrder!.amountMinor, currency)}.
           </p>
-          <Link
-            href="/buyer#purchases"
-            className={buttonVariants({ size: "sm" })}
-          >
+          <Link href="/buyer#purchases" className="btn-flame btn-sm">
             Go to my purchases
           </Link>
         </div>
       ) : open && (mode === "stripe" || mode === "mock") ? (
-        <AuctionCheckout
-          auctionId={a.id}
-          serverNowMs={serverNowMs}
-          realtime={isRealtimeConfigured()}
-          currency={currency}
-          mode={mode}
-          blockedReason={blocked}
-          pricing={{
-            startMinor: a.startMinor,
-            floorMinor: a.floorMinor,
-            stepMinor: a.stepMinor,
-            intervalMinutes: a.intervalMinutes,
-            startsAtMs: a.startsAtMs,
-          }}
-        />
+        <div className="glass-strong rounded-3xl p-5">
+          <AuctionCheckout
+            auctionId={a.id}
+            serverNowMs={serverNowMs}
+            realtime={isRealtimeConfigured()}
+            currency={currency}
+            mode={mode}
+            blockedReason={blocked}
+            pricing={{
+              startMinor: a.startMinor,
+              floorMinor: a.floorMinor,
+              stepMinor: a.stepMinor,
+              intervalMinutes: a.intervalMinutes,
+              startsAtMs: a.startsAtMs,
+            }}
+          />
+        </div>
       ) : (
-        <p className="rounded-lg border-2 border-dashed p-4 text-sm">
+        <p className="glass rounded-3xl border-dashed p-5 text-sm">
           {soldToSomeoneElse || a.status === "SOLD"
             ? "Someone else bought this batch."
             : a.status === "CANCELLED"

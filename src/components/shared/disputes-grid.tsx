@@ -41,7 +41,7 @@ const columns = h.columns([
             c.getValue() as keyof typeof DISPUTE_CATEGORY_LABELS
           ] ?? c.getValue()}
         </p>
-        <p className="line-clamp-2 text-xs text-muted-foreground">
+        <p className="line-clamp-2 text-xs text-ink/70">
           {c.row.original.description}
         </p>
       </div>
@@ -55,12 +55,10 @@ const columns = h.columns([
       <div className="text-xs">
         <p>{c.row.original.raisedBy}</p>
         {c.row.original.against && (
-          <p className="text-muted-foreground">
-            Against: {c.row.original.against}
-          </p>
+          <p className="text-ink/70">Against: {c.row.original.against}</p>
         )}
         {c.row.original.deliveryTitle && (
-          <p className="text-muted-foreground">
+          <p className="text-ink/70">
             Delivery: {c.row.original.deliveryTitle}
           </p>
         )}
@@ -90,7 +88,7 @@ const columns = h.columns([
     cell: (c) => (
       <Link
         href={`/admin/disputes/${c.row.original.id}`}
-        className="font-semibold underline"
+        className="font-bold text-flame underline underline-offset-4"
       >
         {c.row.original.status === "OPEN" ||
         c.row.original.status === "IN_REVIEW"

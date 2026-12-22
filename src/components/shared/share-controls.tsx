@@ -169,7 +169,7 @@ export function ShareControls({ deliveryId, onFix }: Props) {
     : null;
 
   return (
-    <div className="space-y-2 rounded-lg border p-4">
+    <div className="space-y-2 rounded-3xl bg-white/70 ring-1 ring-black/5 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-semibold">
@@ -177,7 +177,7 @@ export function ShareControls({ deliveryId, onFix }: Props) {
               ? "Sharing your live location"
               : "Share your live location"}
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             {sharing
               ? ago === null
                 ? "Getting your first GPS fix…"

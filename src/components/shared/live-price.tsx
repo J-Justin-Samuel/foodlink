@@ -112,10 +112,13 @@ export function LivePrice(props: LivePricingProps) {
   const c = useAuctionClock(props);
   return (
     <div>
-      <p className="text-2xl font-black tabular-nums" aria-live="off">
+      <p
+        className="font-display text-3xl font-black tabular-nums text-flame"
+        aria-live="off"
+      >
         {formatMoney(c.priceMinor, props.currency)}
       </p>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-ink/70">
         {c.secondsToDrop === null
           ? "Lowest price reached"
           : `Drops to ${formatMoney(c.nextDropMinor!, props.currency)} in ${mmss(c.secondsToDrop)}`}

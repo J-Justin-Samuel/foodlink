@@ -30,11 +30,11 @@ export function RaiseDisputeForm({
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const parties = deliveries.find((d) => d.id === deliveryId)?.parties ?? [];
   const field =
-    "h-10 rounded-md border-2 border-foreground bg-background px-2 text-sm font-normal";
+    "h-10 rounded-xl border border-input bg-white/90 px-2 text-sm font-normal";
 
   return (
     <form
-      className="space-y-4 rounded-lg border-2 border-foreground p-4"
+      className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
@@ -116,16 +116,16 @@ export function RaiseDisputeForm({
           minLength={10}
           maxLength={2000}
           required
-          className="rounded-md border-2 border-foreground bg-background p-2 text-sm font-normal"
+          className="rounded-xl border border-input bg-white/90 p-2 text-sm font-normal"
         />
-        <span className="text-xs font-normal text-muted-foreground">
+        <span className="text-xs font-normal text-ink/70">
           {description.trim().length}/2000, at least 10 characters
         </span>
       </label>
       {msg && (
         <p
           role={msg.ok ? "status" : "alert"}
-          className={`rounded-md border-2 p-2 text-sm ${msg.ok ? "border-green-600" : "border-destructive text-destructive"}`}
+          className={`rounded-2xl border p-2 text-sm ${msg.ok ? "border-fresh bg-fresh/10" : "border-destructive text-destructive"}`}
         >
           {msg.text}
         </p>

@@ -85,12 +85,12 @@ export function AuctionCheckout(props: Props) {
     return (
       <div
         role="status"
-        className="space-y-2 rounded-lg border-2 border-green-600 p-4"
+        className="space-y-2 rounded-3xl bg-fresh/15 p-4 ring-2 ring-fresh/60"
       >
-        <p className="font-semibold">
+        <p className="font-display text-lg font-bold text-forest">
           {done === "SOLD" ? "It's yours." : "Payment is being confirmed."}
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink/70">
           {done === "SOLD"
             ? "Your card is on hold, not charged. It is charged when the delivery arrives and you enter the drop-off code from the volunteer."
             : "This page will update in a moment. You haven't been charged."}
@@ -102,15 +102,15 @@ export function AuctionCheckout(props: Props) {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-4xl font-black tabular-nums">
+        <p className="font-display text-5xl font-black tabular-nums text-flame">
           {formatMoney(clock.priceMinor, currency)}
         </p>
-        <p className="text-sm text-muted-foreground" role="timer">
+        <p className="text-sm text-ink/70" role="timer">
           {clock.secondsToDrop === null
             ? "This is the lowest price. If nobody buys, the food is given away free."
             : `Drops to ${formatMoney(clock.nextDropMinor!, currency)} in ${Math.floor(clock.secondsToDrop / 60)}:${String(clock.secondsToDrop % 60).padStart(2, "0")}`}
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-xs text-ink/70">
           {clock.link === "live"
             ? "Live updates on."
             : "Price is calculated on your device and re-checked by the server when you buy."}
@@ -119,15 +119,16 @@ export function AuctionCheckout(props: Props) {
 
       {!checkout && (
         <>
-          <Button
+          <button
+            type="button"
             onClick={buy}
             disabled={pending || !!blockedReason}
-            className="h-12 w-full text-base"
+            className="btn-flame w-full text-base disabled:opacity-60"
           >
             {pending
               ? "Reserving…"
               : `Buy now for ${formatMoney(clock.priceMinor, currency)}`}
-          </Button>
+          </button>
           {blockedReason && (
             <p className="text-sm text-destructive">{blockedReason}</p>
           )}
@@ -135,7 +136,7 @@ export function AuctionCheckout(props: Props) {
       )}
 
       {checkout && (
-        <div className="space-y-3 rounded-lg border-2 p-4">
+        <div className="space-y-3 rounded-2xl bg-peach/50 p-4">
           <p className="text-sm">
             We are holding this price for{" "}
             <strong>
@@ -146,7 +147,7 @@ export function AuctionCheckout(props: Props) {
           </p>
           {checkout.provider === "mock" ? (
             <div className="space-y-2">
-              <p className="rounded-md bg-muted p-2 text-xs">
+              <p className="rounded-xl bg-white/70 p-2 text-xs">
                 Test mode: no real card is used.
               </p>
               <Button onClick={testCard} disabled={pending} className="w-full">
@@ -185,7 +186,7 @@ export function AuctionCheckout(props: Props) {
         </p>
       )}
       {mode === "mock" && !checkout && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-ink/70">
           Test mode: payments are simulated.
         </p>
       )}

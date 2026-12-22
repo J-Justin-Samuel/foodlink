@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buttonVariants } from "@/components/ui/button";
 import { DisputeResolveForm } from "@/components/shared/dispute-resolve-form";
 import { Pill } from "@/components/shared/status-badge";
 import { getDisputeDetail } from "@/lib/admin-queries";
@@ -37,9 +36,12 @@ export default async function AdminDisputePage({
     role: string;
     email: string;
   }) => (
-    <Link href={`/admin/users/${p.id}`} className="underline">
+    <Link
+      href={`/admin/users/${p.id}`}
+      className="font-semibold text-flame underline underline-offset-4"
+    >
       {p.name}
-      <span className="text-muted-foreground">
+      <span className="text-ink/70">
         {" "}
         ({ROLE_LABEL[p.role as Role] ?? p.role}, {p.email})
       </span>
@@ -47,12 +49,15 @@ export default async function AdminDisputePage({
   );
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
-      <Link href="/admin/disputes" className="text-sm underline">
+    <main className="mx-auto w-full max-w-3xl space-y-6 px-4 pb-8 pt-4">
+      <Link
+        href="/admin/disputes"
+        className="inline-flex rounded-full px-3 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-peach"
+      >
         ← All reports
       </Link>
       <div className="space-y-1">
-        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold">
+        <h1 className="flex flex-wrap items-center gap-2 text-3xl font-extrabold">
           {DISPUTE_CATEGORY_LABELS[
             d.category as keyof typeof DISPUTE_CATEGORY_LABELS
           ] ?? d.category}
@@ -70,32 +75,32 @@ export default async function AdminDisputePage({
             {d.status.replace("_", " ").toLowerCase()}
           </Pill>
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Reported {when(d.createdAt)}
-        </p>
+        <p className="text-sm text-ink/70">Reported {when(d.createdAt)}</p>
       </div>
 
-      <section className="space-y-2 rounded-lg border-2 p-4">
+      <section className="space-y-2 glass-strong rounded-3xl p-5">
         <dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-muted-foreground">Raised by</dt>
+          <dt className="text-ink/70">Raised by</dt>
           <dd>{person(d.raisedBy)}</dd>
-          <dt className="text-muted-foreground">About</dt>
+          <dt className="text-ink/70">About</dt>
           <dd>{d.against ? person(d.against) : "Nobody named"}</dd>
-          <dt className="text-muted-foreground">Delivery</dt>
+          <dt className="text-ink/70">Delivery</dt>
           <dd>
             {d.delivery
               ? `${d.delivery.title} (${d.delivery.status.replace("_", " ").toLowerCase()})`
               : "None, a general report"}
           </dd>
         </dl>
-        <p className="whitespace-pre-wrap rounded-md bg-muted p-3 text-sm">
+        <p className="whitespace-pre-wrap rounded-2xl bg-peach/60 p-3 text-sm">
           {d.description}
         </p>
       </section>
 
       {closed ? (
-        <section className="space-y-2 rounded-lg border-2 border-foreground p-4">
-          <h2 className="font-semibold">Decision ({when(d.resolvedAt)})</h2>
+        <section className="space-y-2 glass-strong rounded-3xl p-4">
+          <h2 className="font-display text-lg font-bold text-forest">
+            Decision ({when(d.resolvedAt)})
+          </h2>
           <p className="whitespace-pre-wrap text-sm">{d.resolutionNote}</p>
           {d.penaltyPoints > 0 && (
             <p className="text-sm">
@@ -110,10 +115,7 @@ export default async function AdminDisputePage({
           canPenalise={d.against?.role === "VOLUNTEER"}
         />
       )}
-      <Link
-        href="/admin/disputes"
-        className={buttonVariants({ variant: "outline" })}
-      >
+      <Link href="/admin/disputes" className="btn-glass">
         Back to reports
       </Link>
     </main>

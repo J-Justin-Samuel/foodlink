@@ -48,7 +48,7 @@ export function NgoPicker({
             else setError(res.error);
           });
         }}
-        className="h-10 w-full max-w-md rounded-md border border-input bg-background px-3 text-sm"
+        className="h-10 w-full max-w-md rounded-xl border border-input bg-white/90 px-3 text-sm"
       >
         {!currentId && <option value="">Choose an NGO…</option>}
         {options.map((o) => (

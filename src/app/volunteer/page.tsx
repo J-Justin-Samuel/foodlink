@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { MapPin } from "lucide-react";
 import { AlertsToggle } from "@/components/shared/alerts-toggle";
 import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { FoodPhoto } from "@/components/shared/food-photo";
@@ -43,21 +43,20 @@ export default async function VolunteerHomePage() {
   const first = active[0];
 
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-8 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl space-y-7 px-4 pb-8 pt-4">
       {active.length > 0 && <AutoRefresh everyMs={10000} />}
 
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Volunteer home</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-3xl font-extrabold sm:text-4xl">
+            Volunteer home
+          </h1>
+          <p className="mt-1 text-sm text-ink/75">
             Pick up surplus food, deliver it, and earn points.
           </p>
         </div>
-        <Link
-          href="/volunteer/discover"
-          className={buttonVariants({ size: "lg" })}
-        >
-          Find pickups near you
+        <Link href="/volunteer/discover" className="btn-flame">
+          <MapPin className="h-5 w-5" aria-hidden /> Find pickups near you
         </Link>
       </header>
 
@@ -105,7 +104,7 @@ export default async function VolunteerHomePage() {
       />
 
       <section className="space-y-3" aria-labelledby="act-h">
-        <h2 id="act-h" className="text-lg font-bold">
+        <h2 id="act-h" className="text-xl font-bold">
           In progress
         </h2>
         {active.length === 0 && (
@@ -119,28 +118,28 @@ export default async function VolunteerHomePage() {
           {active.map((b) => (
             <li
               key={b.deliveryId}
-              className="flex flex-wrap items-center gap-4 rounded-lg border-2 border-foreground p-4"
+              className="glass-strong lift group flex flex-wrap items-center gap-4 rounded-3xl p-3 sm:p-4"
             >
               <FoodPhoto
                 src={b.photos[0]}
                 alt={`Photo of ${b.title}`}
-                className="h-20 w-24 shrink-0"
+                className="h-28 w-full sm:h-20 sm:w-28 sm:shrink-0"
               />
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="flex flex-wrap items-center gap-2 font-semibold">
+                <p className="flex flex-wrap items-center gap-2 font-display text-lg font-bold text-forest">
                   {b.title} <DeliveryStatus status={b.status} />
                 </p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink/70">
                   {b.address ?? "Address not set"} · {b.servings} servings ·{" "}
                   {formatTimeLeft(b.expiresAt)}
                 </p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink/70">
                   To: {b.ngoName ?? "NGO not chosen yet"}
                 </p>
               </div>
               <Link
                 href={`/volunteer/deliveries/${b.deliveryId}`}
-                className={buttonVariants()}
+                className="btn-flame btn-sm w-full sm:w-auto"
               >
                 Open delivery
               </Link>
@@ -151,22 +150,26 @@ export default async function VolunteerHomePage() {
 
       {past.length > 0 && (
         <section className="space-y-3" aria-labelledby="past-h">
-          <h2 id="past-h" className="text-lg font-bold">
+          <h2 id="past-h" className="text-xl font-bold">
             Finished
           </h2>
           <ul className="space-y-2">
             {past.map((b) => (
               <li
                 key={b.deliveryId}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3 text-sm"
+                className="glass flex flex-wrap items-center justify-between gap-3 rounded-2xl p-2.5 text-sm"
               >
                 <span className="flex flex-wrap items-center gap-3">
-                  <FoodPhoto src={b.photos[0]} alt="" className="h-10 w-12" />
+                  <FoodPhoto
+                    src={b.photos[0]}
+                    alt=""
+                    className="h-10 w-12 !rounded-xl"
+                  />
                   {b.title} <DeliveryStatus status={b.status} />
                 </span>
                 <Link
                   href={`/volunteer/deliveries/${b.deliveryId}`}
-                  className={buttonVariants({ variant: "ghost", size: "sm" })}
+                  className="btn-glass btn-sm"
                 >
                   View
                 </Link>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { FoodPhotoGallery } from "@/components/shared/food-photo";
 import { LiveTracker } from "@/components/shared/live-tracker";
@@ -43,27 +43,33 @@ function Step({
 }) {
   return (
     <li
-      className={`rounded-lg border p-4 ${
+      className={`rounded-3xl p-4 transition-all ${
         state === "current"
-          ? "border-2 border-foreground"
+          ? "glass-strong ring-2 ring-flame/70"
           : state === "done"
-            ? "bg-muted/50"
-            : "opacity-60"
+            ? "glass"
+            : "bg-white/40 opacity-60"
       }`}
     >
       <div className="flex items-start gap-3">
         <span
           aria-hidden
-          className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-foreground text-sm font-bold ${
-            state === "done" ? "bg-foreground text-background" : ""
+          className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
+            state === "done"
+              ? "bg-fresh text-white"
+              : state === "current"
+                ? "bg-flame text-ink"
+                : "bg-mist text-ink/60"
           }`}
         >
           {state === "done" ? "✓" : n}
         </span>
         <div className="min-w-0 flex-1 space-y-3">
           <div>
-            <h2 className="font-semibold">{title}</h2>
-            {note && <p className="text-sm text-muted-foreground">{note}</p>}
+            <h2 className="font-display text-lg font-bold text-forest">
+              {title}
+            </h2>
+            {note && <p className="text-sm text-ink/70">{note}</p>}
           </div>
           {state !== "upcoming" && children}
         </div>
@@ -75,7 +81,7 @@ function Step({
 function Code({ value }: { value: string | null }) {
   return (
     <p
-      className="inline-block rounded-md border-2 border-foreground px-4 py-2 font-mono text-3xl font-black tracking-[0.35em]"
+      className="inline-block rounded-2xl border-2 border-dashed border-flame bg-peach px-5 py-3 font-mono text-4xl font-black tracking-[0.35em] text-ink shadow-inner"
       aria-label={value ? `Code ${value.split("").join(" ")}` : "No code"}
     >
       {value ?? "——————"}
@@ -120,21 +126,21 @@ export default async function DeliveryPage({
           : "Next: at the NGO, take a handoff photo.";
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
+    <main className="mx-auto w-full max-w-3xl space-y-5 px-4 pb-8 pt-4">
       {active && <AutoRefresh everyMs={5000} />}
 
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href="/volunteer"
-          className={buttonVariants({ variant: "ghost", size: "sm" })}
+          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-peach"
         >
-          ← Volunteer home
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Volunteer home
         </Link>
       </div>
 
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold">{d.title}</h1>
+          <h1 className="text-3xl font-extrabold">{d.title}</h1>
           <DeliveryStatus status={run.status} />
           {run.latestScan && (
             <FreshnessBadge
@@ -143,13 +149,16 @@ export default async function DeliveryPage({
             />
           )}
         </div>
-        <p role="status" className="text-sm font-medium">
+        <p
+          role="status"
+          className="glass inline-block rounded-2xl px-3 py-2 text-sm font-semibold text-forest"
+        >
           {banner}
         </p>
       </header>
 
       {failed && d.status === "DIVERTED" && (
-        <div className="rounded-lg border-2 border-destructive p-4 text-sm">
+        <div className="rounded-3xl bg-red-50 p-4 text-sm text-red-950 ring-2 ring-red-400">
           <p className="font-semibold">
             Do not hand this food to anyone to eat.
           </p>
@@ -164,25 +173,25 @@ export default async function DeliveryPage({
 
       <FoodPhotoGallery photos={d.photos} title={d.title} />
 
-      <section className="rounded-lg border p-4 text-sm">
+      <section className="glass-strong rounded-3xl p-5 text-sm">
         <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
           <div>
-            <dt className="text-muted-foreground">From</dt>
+            <dt className="text-ink/70">From</dt>
             <dd className="font-medium">{d.donorName ?? "Donor"}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Pickup address</dt>
+            <dt className="text-ink/70">Pickup address</dt>
             <dd className="font-medium">{d.address ?? "—"}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Food</dt>
+            <dt className="text-ink/70">Food</dt>
             <dd className="font-medium">
               {CLASSIFICATION_LABELS[d.classification]} · {d.servings} servings
               · {d.quantityKg} kg
             </dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Deliver to</dt>
+            <dt className="text-ink/70">Deliver to</dt>
             <dd className="font-medium">
               {run.ngoIsBuyer
                 ? `${run.ngoName ?? "The buyer"} (bought this batch)`
@@ -190,18 +199,18 @@ export default async function DeliveryPage({
             </dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Safe to eat for</dt>
+            <dt className="text-ink/70">Safe to eat for</dt>
             <dd className="font-medium">{formatTimeLeft(d.expiresAt)}</dd>
           </div>
           {d.instructions && (
             <div className="sm:col-span-2">
-              <dt className="text-muted-foreground">Pickup instructions</dt>
+              <dt className="text-ink/70">Pickup instructions</dt>
               <dd className="font-medium">{d.instructions}</dd>
             </div>
           )}
         </dl>
         {d.items.length > 0 && (
-          <ul className="mt-3 list-inside list-disc text-muted-foreground">
+          <ul className="mt-3 list-inside list-disc text-ink/70">
             {d.items.map((it, i) => (
               <li key={i}>
                 {it.name} — {it.quantity}
@@ -268,7 +277,7 @@ export default async function DeliveryPage({
                     tries.
                   </p>
                 )}
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink/70">
                   Waiting for the donor to confirm… this page updates by itself.
                 </p>
                 <ReleaseButton deliveryId={run.id} />
@@ -309,7 +318,7 @@ export default async function DeliveryPage({
               <>
                 <Code value={run.dropoffOtp} />
                 {!run.hasPhoto && (
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-ink/70">
                     The NGO can only confirm after your photo is uploaded.
                   </p>
                 )}
@@ -319,7 +328,7 @@ export default async function DeliveryPage({
                     tries.
                   </p>
                 )}
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink/70">
                   Waiting for the NGO to confirm… this page updates by itself.
                 </p>
               </>
@@ -330,13 +339,10 @@ export default async function DeliveryPage({
 
       {!active && (
         <div className="flex flex-wrap gap-2">
-          <Link href="/volunteer/discover" className={buttonVariants()}>
+          <Link href="/volunteer/discover" className="btn-flame">
             Find more pickups
           </Link>
-          <Link
-            href="/volunteer"
-            className={buttonVariants({ variant: "outline" })}
-          >
+          <Link href="/volunteer" className="btn-glass">
             Back to volunteer home
           </Link>
         </div>

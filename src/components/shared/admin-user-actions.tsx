@@ -42,7 +42,7 @@ export function AdminUserActions({
 
   if (!canReview)
     return (
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-ink/70">
         Admin accounts can&apos;t be changed here.
       </p>
     );
@@ -52,17 +52,20 @@ export function AdminUserActions({
       {msg && (
         <p
           role={msg.ok ? "status" : "alert"}
-          className={`rounded-md border-2 p-3 text-sm ${msg.ok ? "border-green-600" : "border-destructive text-destructive"}`}
+          className={`rounded-2xl border p-3 text-sm ${msg.ok ? "border-fresh bg-fresh/10" : "border-destructive text-destructive"}`}
         >
           {msg.text}
         </p>
       )}
 
       <section
-        className="space-y-2 rounded-lg border-2 p-4"
+        className="space-y-2 glass-strong rounded-3xl p-5"
         aria-labelledby="review-h"
       >
-        <h2 id="review-h" className="font-semibold">
+        <h2
+          id="review-h"
+          className="font-display text-lg font-bold text-forest"
+        >
           Registration decision
         </h2>
         {status === "SUBMITTED" || status === "VERIFIED" ? (
@@ -74,7 +77,7 @@ export function AdminUserActions({
                 onChange={(e) => setNote(e.target.value)}
                 rows={3}
                 maxLength={1000}
-                className="rounded-md border-2 border-foreground bg-background p-2 text-sm font-normal"
+                className="rounded-xl border border-input bg-white/90 p-2 text-sm font-normal"
               />
             </label>
             <div className="flex flex-wrap gap-2">
@@ -108,7 +111,7 @@ export function AdminUserActions({
             </div>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             {status === "REJECTED"
               ? "Rejected. They can fix their details and submit again, then it shows up here."
               : "This person hasn't submitted their details yet."}
@@ -117,10 +120,10 @@ export function AdminUserActions({
       </section>
 
       <section
-        className="space-y-2 rounded-lg border-2 p-4"
+        className="space-y-2 glass-strong rounded-3xl p-5"
         aria-labelledby="audit-h"
       >
-        <h2 id="audit-h" className="font-semibold">
+        <h2 id="audit-h" className="font-display text-lg font-bold text-forest">
           Licence audit
         </h2>
         {hasLicense ? (
@@ -132,7 +135,7 @@ export function AdminUserActions({
                 onChange={(e) => setAuditNote(e.target.value)}
                 rows={2}
                 maxLength={1000}
-                className="rounded-md border-2 border-foreground bg-background p-2 text-sm font-normal"
+                className="rounded-xl border border-input bg-white/90 p-2 text-sm font-normal"
               />
             </label>
             <div className="flex flex-wrap gap-2">
@@ -172,26 +175,29 @@ export function AdminUserActions({
                 Licence failed
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-ink/70">
               A failed audit withdraws approval and shows your note to the
               person.
             </p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             No licence number on file, so there is nothing to audit.
           </p>
         )}
       </section>
 
       <section
-        className="space-y-2 rounded-lg border-2 p-4"
+        className="space-y-2 glass-strong rounded-3xl p-5"
         aria-labelledby="active-h"
       >
-        <h2 id="active-h" className="font-semibold">
+        <h2
+          id="active-h"
+          className="font-display text-lg font-bold text-forest"
+        >
           Account access
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink/70">
           {isActive
             ? "This account is active."
             : "This account is suspended and can't use FoodLink."}

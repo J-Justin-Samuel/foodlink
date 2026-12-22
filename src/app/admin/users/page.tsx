@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { UsersGrid } from "@/components/shared/users-grid";
 import {
   USER_FILTERS,
@@ -25,23 +24,20 @@ export default async function AdminUsersPage({
   });
   const { rows, total } = await listUsers(state);
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-5 px-4 py-8">
+    <main className="mx-auto w-full max-w-6xl space-y-5 px-4 pb-8 pt-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Accounts</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-3xl font-extrabold">Accounts</h1>
+          <p className="text-sm text-ink/70">
             Approve new NGOs and partners, check licences and suspend accounts.
           </p>
         </div>
-        <Link
-          href="/admin/users?status=SUBMITTED"
-          className={buttonVariants({ variant: "outline" })}
-        >
+        <Link href="/admin/users?status=SUBMITTED" className="btn-glass">
           Waiting for review
         </Link>
       </div>
       <UsersGrid rows={rows} total={total} state={state} />
-      <Link href="/admin" className={buttonVariants({ variant: "outline" })}>
+      <Link href="/admin" className="btn-glass">
         Back to admin
       </Link>
     </main>

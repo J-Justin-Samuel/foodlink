@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { FoodPhoto } from "@/components/shared/food-photo";
 import {
@@ -40,19 +39,19 @@ export default async function NgoHomePage() {
   const kg = done.reduce((n, b) => n + b.quantityKg, 0);
 
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-8 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl space-y-7 px-4 pb-8 pt-4">
       {open.length > 0 && <AutoRefresh everyMs={8000} />}
 
       <header>
-        <h1 className="text-2xl font-bold">NGO home</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">NGO home</h1>
+        <p className="mt-1 max-w-xl text-sm text-ink/70">
           Food coming to you. Check the photos, check the food, then confirm
           with the volunteer&apos;s code.
         </p>
       </header>
 
       {user.onboardingStatus === "SUBMITTED" && user.role === "NGO" && (
-        <p className="rounded-lg border-2 border-amber-500 p-3 text-sm">
+        <p className="rounded-2xl bg-peach p-3 text-sm text-[#7c2d12] ring-1 ring-flame/40">
           Your registration is being reviewed. You can already receive food
           unless your administrator requires approval first.
         </p>
@@ -98,7 +97,7 @@ export default async function NgoHomePage() {
       />
 
       <section className="space-y-4" aria-labelledby="in-h">
-        <h2 id="in-h" className="text-lg font-bold">
+        <h2 id="in-h" className="text-xl font-bold">
           Incoming deliveries
         </h2>
         {open.length === 0 && (
@@ -121,7 +120,7 @@ export default async function NgoHomePage() {
 
       {done.length > 0 && (
         <section className="space-y-4" aria-labelledby="done-h">
-          <h2 id="done-h" className="text-lg font-bold">
+          <h2 id="done-h" className="text-xl font-bold">
             Received
           </h2>
           <ul className="space-y-4">
@@ -162,17 +161,21 @@ function Delivery({
   return (
     <li
       id={`delivery-${b.id}`}
-      className="scroll-mt-20 space-y-3 rounded-lg border p-4"
+      className="glass-strong group scroll-mt-20 space-y-3 rounded-3xl p-3 sm:p-4"
     >
-      <div className="flex gap-4">
-        <FoodPhoto
-          src={b.photos[0]}
-          alt={`Photo of ${b.title} from the donor`}
-          className="h-28 w-32 shrink-0"
-        />
-        <div className="min-w-0 space-y-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+        <div className="overflow-hidden rounded-2xl sm:shrink-0">
+          <FoodPhoto
+            src={b.photos[0]}
+            alt={`Photo of ${b.title} from the donor`}
+            className="h-44 w-full transition-transform duration-500 group-hover:scale-105 sm:h-32 sm:w-40"
+          />
+        </div>
+        <div className="min-w-0 space-y-1.5 px-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-semibold">{b.title}</h3>
+            <h3 className="font-display text-xl font-bold text-forest">
+              {b.title}
+            </h3>
             <DeliveryStatus status={b.status} />
             {b.freshnessStatus && b.freshnessScore !== null && (
               <FreshnessBadge
@@ -181,7 +184,7 @@ function Delivery({
               />
             )}
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             From {b.donorName ?? "donor"} · carried by{" "}
             {b.volunteerName ?? "volunteer"} ·{" "}
             {CLASSIFICATION_LABELS[b.classification]} · {b.servings} servings ·{" "}
@@ -197,7 +200,7 @@ function Delivery({
                   rel="noopener noreferrer"
                   aria-label={`Open food photo ${i + 2} full size`}
                 >
-                  <FoodPhoto src={p} alt="" className="h-10 w-12" />
+                  <FoodPhoto src={p} alt="" className="h-10 w-12 !rounded-xl" />
                 </a>
               ))}
             </p>
@@ -205,15 +208,12 @@ function Delivery({
         </div>
       </div>
       {canTrackStatus(b.status) && (
-        <Link
-          href={`/track/${b.id}`}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
-        >
+        <Link href={`/track/${b.id}`} className="btn-glass btn-sm">
           Track live on map
         </Link>
       )}
       {b.items.length > 0 && (
-        <ul className="list-inside list-disc text-sm text-muted-foreground">
+        <ul className="list-inside list-disc text-sm text-ink/70">
           {b.items.map((it, k) => (
             <li key={k}>
               {it.name} — {it.quantity}
@@ -222,15 +222,15 @@ function Delivery({
         </ul>
       )}
       {handoff && (
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">
+        <div className="space-y-1 rounded-2xl bg-white/60 p-3">
+          <p className="text-xs font-semibold text-ink/70">
             Handoff photo from the volunteer
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={handoff}
             alt="Handoff photo from the volunteer"
-            className="max-h-56 rounded-md border"
+            className="max-h-56 rounded-2xl shadow-md"
           />
         </div>
       )}
@@ -250,8 +250,8 @@ function Delivery({
         />
       )}
       {b.status === "DELIVERED" && (
-        <p className="text-sm font-medium text-green-700 dark:text-green-400">
-          Delivered and confirmed.
+        <p className="text-sm font-medium text-forest">
+          ✓ Delivered and confirmed.
         </p>
       )}
     </li>

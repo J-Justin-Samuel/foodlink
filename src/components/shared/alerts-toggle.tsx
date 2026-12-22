@@ -96,10 +96,12 @@ export function AlertsToggle({
   if (state === "checking") return null;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+    <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-3xl p-4">
       <div className="text-sm">
-        <p className="font-semibold">Alerts for food that is about to expire</p>
-        <p className="text-muted-foreground">
+        <p className="font-display font-bold text-forest">
+          🔔 Alerts for food that is about to expire
+        </p>
+        <p className="text-ink/70">
           {state === "on"
             ? "On for this device. We'll tell you when unclaimed food within 15 km has 45 minutes left."
             : state === "blocked"

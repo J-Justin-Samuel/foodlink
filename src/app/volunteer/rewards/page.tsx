@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
-import { buttonVariants } from "@/components/ui/button";
+import { Medal, Trophy } from "lucide-react";
 import { CertificateButton } from "@/components/shared/certificate-button";
 import { db } from "@/db";
 import { certificates } from "@/db/schema";
@@ -52,54 +52,74 @@ export default async function RewardsPage({
   const kg = mine.foodKgHundredths / 100;
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8">
+    <main className="mx-auto w-full max-w-3xl space-y-7 px-4 pb-8 pt-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Rewards</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-3xl font-extrabold sm:text-4xl">Rewards</h1>
+          <p className="text-sm text-ink/70">
             Points for every delivery, with a bonus when the food passes the
             quality scan.
           </p>
         </div>
-        <Link href="/volunteer/discover" className={buttonVariants()}>
+        <Link href="/volunteer/discover" className="btn-flame btn-sm">
           Find pickups
         </Link>
       </div>
 
       <ul className="grid gap-4 sm:grid-cols-3">
         {[
-          { v: mine.points.toLocaleString("en-IN"), l: "points" },
-          { v: String(mine.deliveries), l: "deliveries" },
+          {
+            v: mine.points.toLocaleString("en-IN"),
+            l: "points",
+            e: "⭐",
+            hot: true,
+          },
+          { v: String(mine.deliveries), l: "deliveries", e: "🚲", hot: false },
           {
             v: kg.toLocaleString("en-IN", { maximumFractionDigits: 1 }),
             l: "kg of food moved",
+            e: "🥗",
+            hot: false,
           },
         ].map((t) => (
-          <li key={t.l} className="rounded-lg border-2 border-foreground p-4">
-            <p className="text-3xl font-bold">{t.v}</p>
-            <p className="text-sm">{t.l}</p>
+          <li
+            key={t.l}
+            className={`lift relative overflow-hidden rounded-3xl p-5 ring-1 ring-black/5 ${t.hot ? "bg-gradient-to-br from-flame/90 to-[#fb923c] text-ink" : "bg-gradient-to-br from-peach to-white"}`}
+          >
+            <span aria-hidden className="absolute right-4 top-3 text-3xl">
+              {t.e}
+            </span>
+            <p
+              className={`font-display text-4xl font-extrabold ${t.hot ? "text-ink" : "text-forest"}`}
+            >
+              {t.v}
+            </p>
+            <p className="text-sm font-medium text-ink/80">{t.l}</p>
           </li>
         ))}
       </ul>
 
       <section className="space-y-3" aria-labelledby="lb-h">
-        <h2 id="lb-h" className="font-semibold">
-          Leaderboard
+        <h2 id="lb-h" className="flex items-center gap-2 text-xl font-bold">
+          <Trophy className="h-5 w-5 text-flame" aria-hidden /> Leaderboard
         </h2>
-        <nav aria-label="Leaderboard period" className="flex gap-2">
+        <nav
+          aria-label="Leaderboard period"
+          className="glass inline-flex gap-1 rounded-full p-1"
+        >
           {PERIODS.map((p) => (
             <Link
               key={p}
               href={`/volunteer/rewards?period=${p}`}
               aria-current={p === period ? "page" : undefined}
-              className={`rounded-md border-2 px-3 py-1.5 text-sm font-medium ${p === period ? "border-foreground bg-foreground text-background" : "border-transparent hover:bg-muted"}`}
+              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${p === period ? "bg-flame text-ink shadow-md" : "text-ink/70 hover:bg-peach"}`}
             >
               {periodLabel[p]}
             </Link>
           ))}
         </nav>
         {board.top.length === 0 ? (
-          <p className="rounded-lg border-2 border-dashed p-6 text-center text-sm">
+          <p className="glass rounded-3xl border-dashed p-6 text-center text-sm">
             No points yet{" "}
             {period === "day"
               ? "today"
@@ -109,13 +129,22 @@ export default async function RewardsPage({
             . The first delivery puts you on the board.
           </p>
         ) : (
-          <ol className="divide-y rounded-lg border-2 border-foreground">
+          <ol className="glass-strong divide-y divide-black/5 overflow-hidden rounded-3xl">
             {board.top.map((r) => (
               <li
                 key={r.userId}
-                className={`flex items-center gap-3 px-4 py-2 text-sm ${r.userId === user.id ? "bg-muted font-semibold" : ""}`}
+                className={`flex items-center gap-3 px-4 py-3 text-sm ${r.userId === user.id ? "bg-peach font-bold" : ""}`}
               >
-                <span className="w-8 text-right tabular-nums">{r.rank}</span>
+                <span className="grid w-8 place-items-center tabular-nums">
+                  {r.rank <= 3 ? (
+                    <Medal
+                      className={`h-5 w-5 ${r.rank === 1 ? "text-flame" : r.rank === 2 ? "text-slate-400" : "text-amber-700"}`}
+                      aria-label={`Rank ${r.rank}`}
+                    />
+                  ) : (
+                    r.rank
+                  )}
+                </span>
                 <span className="flex-1 truncate">
                   {r.name}
                   {r.userId === user.id ? " (you)" : ""}
@@ -136,15 +165,15 @@ export default async function RewardsPage({
       </section>
 
       <section className="space-y-3" aria-labelledby="hist-h">
-        <h2 id="hist-h" className="font-semibold">
+        <h2 id="hist-h" className="text-xl font-bold">
           Recent points
         </h2>
         {mine.recent.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             Nothing yet. Points appear when a delivery is confirmed at the NGO.
           </p>
         ) : (
-          <ul className="divide-y rounded-lg border-2">
+          <ul className="glass-strong divide-y divide-black/5 overflow-hidden rounded-3xl">
             {mine.recent.map((e) => (
               <li
                 key={e.id}
@@ -152,15 +181,13 @@ export default async function RewardsPage({
               >
                 <span>
                   {REASON[e.reason] ?? e.reason}
-                  {e.title && (
-                    <span className="text-muted-foreground"> · {e.title}</span>
-                  )}
-                  <span className="block text-xs text-muted-foreground">
+                  {e.title && <span className="text-ink/70"> · {e.title}</span>}
+                  <span className="block text-xs text-ink/70">
                     {when(e.at)}
                   </span>
                 </span>
                 <span
-                  className={`font-semibold tabular-nums ${e.points < 0 ? "text-destructive" : ""}`}
+                  className={`rounded-full px-2.5 py-0.5 font-bold tabular-nums ${e.points < 0 ? "bg-red-100 text-destructive" : "bg-fresh/15 text-forest"}`}
                 >
                   {e.points > 0 ? "+" : ""}
                   {e.points}
@@ -172,10 +199,10 @@ export default async function RewardsPage({
       </section>
 
       <section className="space-y-3" aria-labelledby="cert-h">
-        <h2 id="cert-h" className="font-semibold">
+        <h2 id="cert-h" className="text-xl font-bold">
           Certificates
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-ink/70">
           A PDF with a QR code. Anyone who scans it sees on FoodLink whether it
           is genuine.
         </p>
@@ -187,12 +214,12 @@ export default async function RewardsPage({
             }
           />
         ) : (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             Only volunteers earn certificates.
           </p>
         )}
         {certs.length > 0 && (
-          <ul className="divide-y rounded-lg border-2">
+          <ul className="glass-strong divide-y divide-black/5 overflow-hidden rounded-3xl">
             {certs.map((c) => (
               <li
                 key={c.id}
@@ -200,19 +227,17 @@ export default async function RewardsPage({
               >
                 <span>
                   <span className="font-medium">{c.serial}</span>
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-xs text-ink/70">
                     {c.deliveriesCount} deliveries · {when(c.issuedAt)}
                     {c.revokedAt ? " · withdrawn" : ""}
                   </span>
                 </span>
                 {c.revokedAt ? (
-                  <span className="text-sm text-muted-foreground">
-                    Withdrawn
-                  </span>
+                  <span className="text-sm text-ink/70">Withdrawn</span>
                 ) : (
                   <a
                     href={`/api/certificates/${c.id}/pdf`}
-                    className={buttonVariants({ variant: "outline" })}
+                    className="btn-flame btn-sm"
                     download
                   >
                     Download PDF
@@ -223,10 +248,7 @@ export default async function RewardsPage({
           </ul>
         )}
       </section>
-      <Link
-        href="/volunteer"
-        className={buttonVariants({ variant: "outline" })}
-      >
+      <Link href="/volunteer" className="btn-glass">
         Back to volunteer home
       </Link>
     </main>

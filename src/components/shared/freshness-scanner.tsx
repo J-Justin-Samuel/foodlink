@@ -295,7 +295,7 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
       </div>
 
       {supported === false && (
-        <p className="rounded-md border p-3 text-sm text-muted-foreground">
+        <p className="rounded-md border p-3 text-sm text-ink/70">
           This browser can&apos;t use Bluetooth scanners. Use Chrome or Edge on
           Android, Windows, macOS or Linux (the page must be on https:// or
           localhost). On an iPhone, open FoodLink in the Bluefy browser.
@@ -308,11 +308,11 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
         </p>
       )}
 
-      <div className="flex flex-col items-center gap-4 rounded-lg border p-4 sm:flex-row sm:items-start">
+      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white/70 ring-1 ring-black/5 p-4 sm:flex-row sm:items-start">
         <div className="shrink-0" aria-live="polite">
           <FreshnessGauge score={live ? live.score : null} size={240} />
           {streaming && !reading && (
-            <p className="text-center text-xs text-muted-foreground">
+            <p className="text-center text-xs text-ink/70">
               Waiting for the first reading…
             </p>
           )}
@@ -334,10 +334,10 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
               ],
             ].map(([name, value, unit]) => (
               <div key={name} className="rounded-md bg-muted p-2">
-                <dt className="text-xs text-muted-foreground">{name}</dt>
+                <dt className="text-xs text-ink/70">{name}</dt>
                 <dd className="font-mono text-lg font-semibold">
                   {value}
-                  <span className="ml-0.5 text-xs font-normal text-muted-foreground">
+                  <span className="ml-0.5 text-xs font-normal text-ink/70">
                     {unit}
                   </span>
                 </dd>
@@ -350,7 +350,7 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
               <p className="text-sm font-medium">
                 {STATUS_META[live.status].advice}
               </p>
-              <ul className="mt-1 list-inside list-disc text-xs text-muted-foreground">
+              <ul className="mt-1 list-inside list-disc text-xs text-ink/70">
                 {live.reasons.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
@@ -375,10 +375,7 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
       </div>
 
       {result && (
-        <div
-          role="status"
-          className="rounded-lg border-2 border-foreground p-3 text-sm"
-        >
+        <div role="status" className="glass-strong rounded-3xl p-3 text-sm">
           <p className="font-semibold">
             Saved: {result.score}/100, {STATUS_META[result.status].label}.
           </p>
@@ -392,7 +389,7 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
               and this delivery was cancelled.
             </p>
           ) : (
-            <p className="mt-1 text-muted-foreground">
+            <p className="mt-1 text-ink/70">
               {STATUS_META[result.status].advice}
             </p>
           )}
@@ -401,7 +398,7 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
 
       {simulatorEnabled && (
         <details
-          className="rounded-lg border p-3 text-sm"
+          className="rounded-3xl bg-white/70 ring-1 ring-black/5 p-3 text-sm"
           open={mode === "simulating"}
         >
           <summary className="cursor-pointer font-medium">
@@ -444,7 +441,7 @@ export function FreshnessScanner({ donationId, simulatorEnabled }: Props) {
                 />
               </div>
             ))}
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-ink/70">
               Manual readings are saved as “simulator” and are rejected on
               production servers.
             </p>

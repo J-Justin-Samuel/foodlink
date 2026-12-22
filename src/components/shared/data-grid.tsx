@@ -149,7 +149,7 @@ export function DataGrid<T extends RowData>({
             onChange={(e) => setSearch(e.target.value)}
             placeholder={searchPlaceholder}
             maxLength={100}
-            className="h-10 w-64 max-w-full rounded-md border-2 border-foreground bg-background px-3 text-sm"
+            className="h-10 w-64 max-w-full rounded-xl border border-input bg-white/90 px-3 text-sm"
           />
         </label>
         <Button type="submit" disabled={busy}>
@@ -166,7 +166,7 @@ export function DataGrid<T extends RowData>({
                   page: 0,
                 })
               }
-              className="h-10 rounded-md border-2 border-foreground bg-background px-2 text-sm"
+              className="h-10 rounded-xl border border-input bg-white/90 px-2 text-sm"
             >
               <option value="">All</option>
               {f.options.map((o) => (
@@ -181,6 +181,7 @@ export function DataGrid<T extends RowData>({
           <Button
             type="button"
             variant="outline"
+            className="rounded-full"
             onClick={() => {
               setSearch("");
               go({ q: "", filters: {}, page: 0 });
@@ -192,11 +193,11 @@ export function DataGrid<T extends RowData>({
       </form>
 
       <div
-        className={`overflow-x-auto rounded-lg border-2 border-foreground transition-opacity ${busy ? "opacity-60" : ""}`}
+        className={`glass-strong overflow-x-auto rounded-3xl transition-opacity ${busy ? "opacity-60" : ""}`}
         aria-busy={busy}
       >
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-          <thead className="bg-muted">
+          <thead className="bg-peach/60">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>
                 {hg.headers.map((header) => {
@@ -243,7 +244,10 @@ export function DataGrid<T extends RowData>({
           </thead>
           <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="border-t">
+              <tr
+                key={row.id}
+                className="border-t border-black/5 transition-colors hover:bg-peach/30"
+              >
                 {row.getAllCells().map((cell) => (
                   <td key={cell.id} className="px-3 py-2 align-top">
                     <table.FlexRender cell={cell} />
@@ -255,7 +259,7 @@ export function DataGrid<T extends RowData>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-3 py-8 text-center text-muted-foreground"
+                  className="px-3 py-8 text-center text-ink/70"
                 >
                   {hasFilter ? "Nothing matches these filters." : emptyText}
                 </td>
@@ -275,7 +279,7 @@ export function DataGrid<T extends RowData>({
             <select
               value={state.pageSize}
               onChange={(e) => table.setPageSize(Number(e.target.value))}
-              className="h-9 rounded-md border-2 border-foreground bg-background px-2"
+              className="h-9 rounded-xl border border-input bg-white/90 px-2"
             >
               {PAGE_SIZES.map((n) => (
                 <option key={n} value={n}>
@@ -287,6 +291,7 @@ export function DataGrid<T extends RowData>({
           <Button
             type="button"
             variant="outline"
+            className="rounded-full"
             disabled={busy || state.page <= 0}
             onClick={() => table.previousPage()}
           >
@@ -298,6 +303,7 @@ export function DataGrid<T extends RowData>({
           <Button
             type="button"
             variant="outline"
+            className="rounded-full"
             disabled={busy || state.page + 1 >= pageCount}
             onClick={() => table.nextPage()}
           >

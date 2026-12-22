@@ -247,9 +247,9 @@ export function LiveTracker({
         <ShareControls deliveryId={deliveryId} onFix={onFix} />
       )}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border-2 border-foreground p-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 glass-strong rounded-3xl p-4">
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink/70">
             {!active
               ? "This delivery is finished."
               : target
@@ -259,7 +259,7 @@ export function LiveTracker({
           {active && route && target ? (
             <p className="text-2xl font-black" aria-live="polite">
               {formatEta(route.seconds)}
-              <span className="ml-2 text-base font-medium text-muted-foreground">
+              <span className="ml-2 text-base font-medium text-ink/70">
                 {formatDistance(route.km)}
                 {route.approx ? " · approximate" : ""}
               </span>
@@ -276,7 +276,7 @@ export function LiveTracker({
           <p
             className={`rounded-full border px-3 py-1 text-sm font-medium ${
               health === "LIVE"
-                ? "border-green-600 text-green-700 dark:text-green-400"
+                ? "border-fresh bg-fresh/10 text-forest"
                 : health === "STALE"
                   ? "border-destructive text-destructive"
                   : ""
@@ -305,7 +305,7 @@ export function LiveTracker({
         )}
       </div>
 
-      <div className="h-[55vh] min-h-72 overflow-hidden rounded-lg border">
+      <div className="h-[55vh] min-h-72 overflow-hidden rounded-3xl shadow-lg ring-1 ring-black/5">
         <TrackingMapCanvas
           pickup={pickup}
           dropoff={dropoff}
@@ -319,7 +319,7 @@ export function LiveTracker({
         />
       </div>
 
-      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink/70">
         <li>
           <strong className="text-foreground">P</strong> Pickup
           {pickup

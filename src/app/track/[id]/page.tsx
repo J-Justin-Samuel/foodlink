@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buttonVariants } from "@/components/ui/button";
 import { AutoRefresh } from "@/components/shared/auto-refresh";
 import { FoodPhoto } from "@/components/shared/food-photo";
 import { LiveTracker } from "@/components/shared/live-tracker";
@@ -49,35 +48,35 @@ export default async function TrackPage({
   const photo = cleanPhotoList(ph?.image_urls)[0];
 
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-5 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl space-y-4 px-4 pb-8 pt-4">
       {/* Keeps the status (and the map target) current; positions themselves arrive live. */}
       {snap.active && <AutoRefresh everyMs={realtime ? 15_000 : 10_000} />}
 
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href={ROLE_HOME[user.role]}
-          className={buttonVariants({ variant: "ghost", size: "sm" })}
+          className="rounded-full px-3 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-peach"
         >
           {BACK_LABEL[user.role]}
         </Link>
         {snap.viewer === "VOLUNTEER" && (
           <Link
             href={`/volunteer/deliveries/${snap.deliveryId}`}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className="btn-glass btn-sm"
           >
             Codes and photo
           </Link>
         )}
       </div>
 
-      <header className="flex items-center gap-4">
+      <header className="glass-strong flex items-center gap-4 rounded-3xl p-3">
         <FoodPhoto
           src={photo}
           alt={`Photo of ${snap.title}`}
           className="h-16 w-20 shrink-0"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold">{snap.title}</h1>
+          <h1 className="text-2xl font-extrabold">{snap.title}</h1>
           <DeliveryStatus status={snap.status} />
         </div>
       </header>

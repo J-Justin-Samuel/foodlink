@@ -124,15 +124,15 @@ export function PhotoUpload({ deliveryId, existingPhotoUrl, hasPhoto }: Props) {
     <div className="space-y-3">
       {hasPhoto && !file && (
         <div className="space-y-2">
-          <p className="text-sm font-medium text-green-700 dark:text-green-400">
-            Photo saved. The NGO can see it.
+          <p className="text-sm font-medium text-forest">
+            ✓ Photo saved. The NGO can see it.
           </p>
           {existingPhotoUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={existingPhotoUrl}
               alt="Handoff photo you uploaded"
-              className="max-h-48 rounded-md border"
+              className="max-h-48 rounded-2xl shadow-md"
             />
           )}
         </div>
@@ -143,7 +143,7 @@ export function PhotoUpload({ deliveryId, existingPhotoUrl, hasPhoto }: Props) {
         <img
           src={preview}
           alt="Photo about to be uploaded"
-          className="max-h-64 rounded-md border"
+          className="max-h-64 rounded-2xl shadow-md"
         />
       )}
 

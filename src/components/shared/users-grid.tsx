@@ -37,7 +37,7 @@ const columns = h.columns([
     cell: (c) => (
       <div>
         <p className="font-medium">{c.getValue() ?? "No name yet"}</p>
-        <p className="text-xs text-muted-foreground">{c.row.original.email}</p>
+        <p className="text-xs text-ink/70">{c.row.original.email}</p>
       </div>
     ),
   }),
@@ -96,7 +96,7 @@ const columns = h.columns([
     cell: (c) => (
       <Link
         href={`/admin/users/${c.row.original.id}`}
-        className="font-semibold underline"
+        className="font-bold text-flame underline underline-offset-4"
       >
         {c.row.original.status === "SUBMITTED" ? "Review" : "Open"}
       </Link>

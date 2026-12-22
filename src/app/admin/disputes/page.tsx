@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { DisputesGrid } from "@/components/shared/disputes-grid";
 import {
   DISPUTE_FILTERS,
@@ -25,23 +24,20 @@ export default async function AdminDisputesPage({
   });
   const { rows, total } = await listDisputes(state);
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-5 px-4 py-8">
+    <main className="mx-auto w-full max-w-6xl space-y-5 px-4 pb-8 pt-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Reported problems</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-3xl font-extrabold">Reported problems</h1>
+          <p className="text-sm text-ink/70">
             Read each report, decide, and leave a note the reporter can see.
           </p>
         </div>
-        <Link
-          href="/admin/disputes?status=OPEN"
-          className={buttonVariants({ variant: "outline" })}
-        >
+        <Link href="/admin/disputes?status=OPEN" className="btn-glass">
           Only open
         </Link>
       </div>
       <DisputesGrid rows={rows} total={total} state={state} />
-      <Link href="/admin" className={buttonVariants({ variant: "outline" })}>
+      <Link href="/admin" className="btn-glass">
         Back to admin
       </Link>
     </main>
